@@ -1,0 +1,6707 @@
+{
+  "schema_version": 1,
+  "model_version": "101.0.0",
+  "parameters": {
+    "TNOM": {
+      "description_zh": "标称温度；源码输入按摄氏度定义",
+      "declared_unit": "K",
+      "unit": "degC",
+      "dependencies": {},
+      "aliases": [
+        "Nominal Temperature in degree Celsius",
+        "标称温度；源码输入按摄氏度定义"
+      ],
+      "topics": [
+        "参考温度",
+        "nominal temperature",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "reference",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "temperature_reference",
+          "unit_note": "目录保留源码单位标签K，但输入语义为°C；不修改目录原值，按源码+273.15转换。"
+        }
+      }
+    },
+    "TBAR": {
+      "description_zh": "AlGaN 势垒层厚度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {},
+      "aliases": [
+        "Barrier layer thickness",
+        "AlGaN 势垒层厚度"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {}
+        }
+      }
+    },
+    "L": {
+      "description_zh": "沟道长度（设计栅长）",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {},
+      "aliases": [
+        "Channel Length",
+        "沟道长度（设计栅长）"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {}
+        }
+      }
+    },
+    "W": {
+      "description_zh": "沟道宽度（设计栅宽）",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {},
+      "aliases": [
+        "Channel Width",
+        "沟道宽度（设计栅宽）"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {}
+        }
+      }
+    },
+    "NF": {
+      "description_zh": "栅指数目",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Number of fingers",
+        "栅指数目"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {}
+        }
+      }
+    },
+    "EPSILON": {
+      "description_zh": "AlGaN 层介电常数",
+      "declared_unit": "F/m",
+      "unit": "F/m",
+      "dependencies": {},
+      "aliases": [
+        "Dielectric Permittivity of AlGaN layer",
+        "AlGaN 层介电常数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {}
+        }
+      }
+    },
+    "VOFF": {
+      "description_zh": "沟道截止电压；用于描述器件开启位置",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {},
+      "aliases": [
+        "Cut-off voltage",
+        "沟道截止电压；用于描述器件开启位置",
+        "阈值电压",
+        "threshold voltage",
+        "开启电压",
+        "Vth",
+        "Voff",
+        "cutoff voltage"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {},
+          "direct_branch": "本征沟道表面势与电荷；外端口响应通过完整内部网络求得。"
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "U0": {
+      "description_zh": "低场载流子迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {},
+      "aliases": [
+        "Low field mobility",
+        "低场载流子迁移率"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "effective_drain_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "UA": {
+      "description_zh": "一阶迁移率退化系数",
+      "declared_unit": "V^-1",
+      "unit": "V^-1",
+      "dependencies": {},
+      "aliases": [
+        "Mobility Degradation coefficient first order",
+        "一阶迁移率退化系数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "effective_drain_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "UB": {
+      "description_zh": "二阶迁移率退化系数",
+      "declared_unit": "V^-2",
+      "unit": "V^-2",
+      "dependencies": {},
+      "aliases": [
+        "Mobility Degradation coefficient second order",
+        "二阶迁移率退化系数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "effective_drain_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "VSAT": {
+      "description_zh": "载流子饱和速度",
+      "declared_unit": "m/s",
+      "unit": "m/s",
+      "dependencies": {},
+      "aliases": [
+        "Saturation Velocity",
+        "载流子饱和速度"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "速度饱和",
+        "saturation velocity",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "effective_drain_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "DELTA": {
+      "description_zh": "有效漏极电压 Vdeff 的指数参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Exponent for Vdeff",
+        "有效漏极电压 Vdeff 的指数参数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "effective_drain_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "AT": {
+      "description_zh": "饱和速度的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Temperature Dependence for saturation velocity",
+        "饱和速度的温度依赖系数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "速度饱和",
+        "saturation velocity",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_temperature"
+        },
+        "pulse": {
+          "mechanism": "channel_temperature"
+        }
+      }
+    },
+    "UTE": {
+      "description_zh": "迁移率的温度依赖指数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Temperature dependence of mobility",
+        "迁移率的温度依赖指数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "迁移率",
+        "mobility",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_temperature"
+        },
+        "pulse": {
+          "mechanism": "channel_temperature"
+        }
+      }
+    },
+    "LAMBDA": {
+      "description_zh": "沟道长度调制系数",
+      "declared_unit": "V^-1",
+      "unit": "V^-1",
+      "dependencies": {},
+      "aliases": [
+        "Channel Length Modulation Coefficient",
+        "沟道长度调制系数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "current_working_point",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "ETA0": {
+      "description_zh": "漏致势垒降低 DIBL 系数，影响高漏压下的截止电压",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "DIBL Parameter",
+        "漏致势垒降低 DIBL 系数，影响高漏压下的截止电压",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "VDSCALE": {
+      "description_zh": "DIBL 漏极电压缩放参数，影响截止电压随漏压的变化",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {},
+      "aliases": [
+        "DIBL Scaling VDS",
+        "DIBL 漏极电压缩放参数，影响截止电压随漏压的变化",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "KT1": {
+      "description_zh": "截止电压 VOFF 的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Temperature Dependence for Voff",
+        "截止电压 VOFF 的温度依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "温度",
+        "temperature",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_temperature",
+          "unit_note": "源码单位标签为空；其系数乘无量纲(r-1)后加到电压，不能直接当每°C系数。"
+        },
+        "pulse": {
+          "mechanism": "channel_temperature"
+        }
+      }
+    },
+    "THESAT": {
+      "description_zh": "速度饱和参数",
+      "declared_unit": "V^-2",
+      "unit": "V^-2",
+      "dependencies": {},
+      "aliases": [
+        "Velocity Saturation Parameter",
+        "速度饱和参数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "current_working_point",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "NFACTOR": {
+      "description_zh": "亚阈值区（低于截止电压）的斜率参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub-voff Slope parameters",
+        "亚阈值区（低于截止电压）的斜率参数",
+        "亚阈值摆幅",
+        "subthreshold swing"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {},
+          "direct_branch": "本征沟道表面势与电荷；外端口响应通过完整内部网络求得。"
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "CDSCD": {
+      "description_zh": "漏极电压引起的亚阈值斜率变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub-voff Slope Change due to Drain Voltage",
+        "漏极电压引起的亚阈值斜率变化系数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "channel_transport"
+        }
+      }
+    },
+    "GAMMA0I": {
+      "description_zh": "本征沟道薛定谔–泊松解参数 GAMMA0I",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Schrodinger-Poisson solution parameter",
+        "本征沟道薛定谔–泊松解参数 GAMMA0I"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {}
+        }
+      }
+    },
+    "GAMMA1I": {
+      "description_zh": "本征沟道薛定谔–泊松解参数 GAMMA1I",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Schrodinger-Poisson solution parameter",
+        "本征沟道薛定谔–泊松解参数 GAMMA1I"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_surface_potential",
+          "dependencies": {}
+        }
+      }
+    },
+    "IMIN": {
+      "description_zh": "最小漏极电流参数",
+      "declared_unit": "A",
+      "unit": "A",
+      "dependencies": {},
+      "aliases": [
+        "Minimum Drain Current",
+        "最小漏极电流参数"
+      ],
+      "topics": [
+        "本征沟道",
+        "intrinsic channel"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        }
+      }
+    },
+    "SHMOD": {
+      "description_zh": "自热模型开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Switch to turn on and off self-heating model",
+        "自热模型开关"
+      ],
+      "topics": [
+        "自热",
+        "热阻热容",
+        "self heating",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "thermal_rc"
+        }
+      }
+    },
+    "RTH0": {
+      "description_zh": "热阻",
+      "declared_unit": "K/w",
+      "unit": "K/w",
+      "dependencies": {
+        "SHMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Thermal Resistance",
+        "热阻"
+      ],
+      "topics": [
+        "自热",
+        "热阻热容",
+        "self heating",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "SHMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "thermal_rc",
+          "unit_note": "K/W；手册Ohm为热电类比，不额外作宽度归一化。"
+        },
+        "pulse": {
+          "mechanism": "thermal_rc",
+          "unit_note": "源码为 K/W；手册 Ohm 是热电类比单位。宽度归一化热阻须按同一定义换算，不能直接填入。"
+        }
+      }
+    },
+    "CTH0": {
+      "description_zh": "热容",
+      "declared_unit": "s*w/K",
+      "unit": "s*w/K",
+      "dependencies": {
+        "SHMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Thermal Capacitance",
+        "热容"
+      ],
+      "topics": [
+        "自热",
+        "热阻热容",
+        "self heating",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "SHMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "thermal_rc",
+          "unit_note": "s*W/K等于J/K；手册F为热电类比。"
+        },
+        "pulse": {
+          "mechanism": "thermal_rc",
+          "unit_note": "源码 s*W/K 等于 J/K；手册 F 为热电类比单位。"
+        }
+      }
+    },
+    "RDSMOD": {
+      "description_zh": "源漏接入区电阻模型选择器",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Switch for external source and drain resistances",
+        "源漏接入区电阻模型选择器"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "电阻",
+        "resistance",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "VSATACCS": {
+      "description_zh": "源侧接入区饱和速度",
+      "declared_unit": "cm/s",
+      "unit": "cm/s",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Saturation Velocity for access region: Source Side",
+        "源侧接入区饱和速度"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "速度饱和",
+        "saturation velocity",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "NS0ACCS": {
+      "description_zh": "源侧接入区二维电子气面密度；源码先乘元电荷形成电荷量，保持现有输入数值，不按原单位标签额外换算",
+      "declared_unit": "C/m^-2",
+      "unit": "C/m^-2",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "2-DEG Charge Density in per square meter in Source access region",
+        "源侧接入区二维电子气面密度"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "二维电子气",
+        "2DEG",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "NS0ACCD": {
+      "description_zh": "漏侧接入区二维电子气面密度；源码先乘元电荷形成电荷量，保持现有输入数值，不按原单位标签额外换算",
+      "declared_unit": "C/m^-2",
+      "unit": "C/m^-2",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "2-DEG Charge Density in per square meter in Drain access region",
+        "漏侧接入区二维电子气面密度"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "二维电子气",
+        "2DEG",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "K0ACCS": {
+      "description_zh": "源侧接入区二维电子气密度的栅压依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Vg dependence parameter of source side access region 2-DEG charge density",
+        "源侧接入区二维电子气密度的栅压依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "二维电子气",
+        "2DEG",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "K0ACCD": {
+      "description_zh": "漏侧接入区二维电子气密度的栅压依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Vg dependence parameter of drain side access region 2-DEG charge density",
+        "漏侧接入区二维电子气密度的栅压依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "二维电子气",
+        "2DEG",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "U0ACCS": {
+      "description_zh": "源侧接入区迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Access region mobility source-side",
+        "源侧接入区迁移率"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "U0ACCD": {
+      "description_zh": "漏侧接入区迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Access region mobility drain-side",
+        "漏侧接入区迁移率"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "MEXPACCS": {
+      "description_zh": "源侧接入区电阻模型指数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Exponent for access region resistance model",
+        "源侧接入区电阻模型指数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "MEXPACCD": {
+      "description_zh": "漏侧接入区电阻模型指数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Exponent for access region resistance model",
+        "漏侧接入区电阻模型指数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "LSG": {
+      "description_zh": "源极到栅极的接入区长度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Length of Source-Gate Access Region",
+        "源极到栅极的接入区长度"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "LDG": {
+      "description_zh": "漏极到栅极的接入区长度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Length of Drain-Gate Access Region or Length of drain side access region",
+        "漏极到栅极的接入区长度"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "RSC": {
+      "description_zh": "源极接触电阻",
+      "declared_unit": "ohm*m",
+      "unit": "ohm*m",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Source Contact Resistance",
+        "源极接触电阻"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "RDC": {
+      "description_zh": "漏极接触电阻",
+      "declared_unit": "ohm*m",
+      "unit": "ohm*m",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Drain Contact Resistance",
+        "漏极接触电阻"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "access_impedance",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_transport"
+        }
+      }
+    },
+    "KNS0": {
+      "description_zh": "接入区二维电子气密度的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature Dependence for 2-DEG charge density at access region",
+        "接入区二维电子气密度的温度依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "温度",
+        "temperature",
+        "二维电子气",
+        "2DEG",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_temperature"
+        },
+        "pulse": {
+          "mechanism": "access_temperature"
+        }
+      }
+    },
+    "ATS": {
+      "description_zh": "接入区饱和速度的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature Dependence for saturation velocity at access region",
+        "接入区饱和速度的温度依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "速度饱和",
+        "saturation velocity",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_temperature"
+        },
+        "pulse": {
+          "mechanism": "access_temperature"
+        }
+      }
+    },
+    "UTES": {
+      "description_zh": "源侧接入区迁移率的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature dependence of mobility at access region: Source Side",
+        "源侧接入区迁移率的温度依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "迁移率",
+        "mobility",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_temperature"
+        },
+        "pulse": {
+          "mechanism": "access_temperature"
+        }
+      }
+    },
+    "UTED": {
+      "description_zh": "漏侧接入区迁移率的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature dependence of mobility at access region: Drain Side",
+        "漏侧接入区迁移率的温度依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "迁移率",
+        "mobility",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_temperature"
+        },
+        "pulse": {
+          "mechanism": "access_temperature"
+        }
+      }
+    },
+    "KRSC": {
+      "description_zh": "源极接触电阻的温度依赖系数；101.0.0 源码在 RDSMOD=1 分支应用",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature dependence of Source Contact Resistance",
+        "源极接触电阻的温度依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "温度",
+        "temperature",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_temperature"
+        },
+        "pulse": {
+          "mechanism": "access_temperature"
+        }
+      }
+    },
+    "KRDC": {
+      "description_zh": "漏极接触电阻的温度依赖系数；101.0.0 源码在 RDSMOD=1 分支应用",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "RDSMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature dependence of Drain Contact Resistance",
+        "漏极接触电阻的温度依赖系数"
+      ],
+      "topics": [
+        "接入区",
+        "access region",
+        "温度",
+        "temperature",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "RDSMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "access_temperature"
+        },
+        "pulse": {
+          "mechanism": "access_temperature"
+        }
+      }
+    },
+    "GATEMOD": {
+      "description_zh": "栅电流模型开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Gate current model flag [0: No gate current; 1: Basic model]",
+        "栅电流模型开关"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "gate_temperature"
+        }
+      }
+    },
+    "NJGS": {
+      "description_zh": "栅源结二极管电流理想因子",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "GATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Gate-source junction diode current ideality factor",
+        "栅源结二极管电流理想因子"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_conduction",
+          "dependencies": {
+            "GATEMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "NJGD": {
+      "description_zh": "栅漏结二极管电流理想因子",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "GATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Gate-drain junction diode current ideality factor",
+        "栅漏结二极管电流理想因子"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_conduction",
+          "dependencies": {
+            "GATEMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "IGSDIO": {
+      "description_zh": "栅源结二极管饱和电流参数",
+      "declared_unit": "A/m^2",
+      "unit": "A/m^2",
+      "dependencies": {
+        "GATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Gate-source junction diode saturation current",
+        "栅源结二极管饱和电流参数"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_conduction",
+          "dependencies": {
+            "GATEMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "gate_temperature"
+        }
+      }
+    },
+    "IGDDIO": {
+      "description_zh": "栅漏结二极管饱和电流参数",
+      "declared_unit": "A/m^2",
+      "unit": "A/m^2",
+      "dependencies": {
+        "GATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Gate-drain junction diode saturation current",
+        "栅漏结二极管饱和电流参数"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_conduction",
+          "dependencies": {
+            "GATEMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "gate_temperature"
+        }
+      }
+    },
+    "KTGS": {
+      "description_zh": "栅源结二极管电流的温度系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "GATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature co-efficient of gate-source junction diode current",
+        "栅源结二极管电流的温度系数"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "GATEMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "gate_temperature"
+        }
+      }
+    },
+    "KTGD": {
+      "description_zh": "栅漏结二极管电流的温度系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "GATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Temperature coefficient of gate-drain junction diode current",
+        "栅漏结二极管电流的温度系数"
+      ],
+      "topics": [
+        "栅电流",
+        "gate leakage",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {
+            "GATEMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "gate_temperature"
+        }
+      }
+    },
+    "TRAPMOD": {
+      "description_zh": "动态陷阱效应模型选择器",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Model Switch to turn on and off the dynamic trapping effects",
+        "动态陷阱效应模型选择器"
+      ],
+      "topics": [
+        "陷阱",
+        "trapping",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "deferred_trap_dynamics"
+        }
+      }
+    },
+    "CDLAG": {
+      "description_zh": "射频陷阱网络电容",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Trap Network capacitance",
+        "射频陷阱网络电容"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "RDLAG": {
+      "description_zh": "射频陷阱网络电阻",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Trap Network resistance",
+        "射频陷阱网络电阻"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "IDIO": {
+      "description_zh": "射频陷阱模型饱和电流参数",
+      "declared_unit": "A",
+      "unit": "A",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Saturation Current parameter for trap model",
+        "射频陷阱模型饱和电流参数"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "ATRAPVOFF": {
+      "description_zh": "射频陷阱效应导致的截止电压变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Voff change due to trapping effects",
+        "射频陷阱效应导致的截止电压变化系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "BTRAPVOFF": {
+      "description_zh": "射频陷阱效应中截止电压变化的输入功率依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Voff change with input power due to trapping effects",
+        "射频陷阱效应中截止电压变化的输入功率依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "ATRAPETA0": {
+      "description_zh": "射频陷阱效应导致的 DIBL 参数变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "DIBL change due to trapping effects",
+        "射频陷阱效应导致的 DIBL 参数变化系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "BTRAPETA0": {
+      "description_zh": "射频陷阱效应中 DIBL 参数变化的输入功率依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "DIBL change with input power due to trapping effects",
+        "射频陷阱效应中 DIBL 参数变化的输入功率依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "ATRAPRS": {
+      "description_zh": "射频陷阱效应导致的源极电阻变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Rs change due to trapping effects",
+        "射频陷阱效应导致的源极电阻变化系数"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "BTRAPRS": {
+      "description_zh": "射频陷阱效应中源极电阻变化的输入功率依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Rs change with input power due to trapping effects",
+        "射频陷阱效应中源极电阻变化的输入功率依赖系数"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "ATRAPRD": {
+      "description_zh": "射频陷阱效应导致的漏极电阻变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Rd change due to trapping effects",
+        "射频陷阱效应导致的漏极电阻变化系数"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "BTRAPRD": {
+      "description_zh": "射频陷阱效应中漏极电阻变化的输入功率依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Rd change with input power due to trapping effects",
+        "射频陷阱效应中漏极电阻变化的输入功率依赖系数"
+      ],
+      "topics": [
+        "陷阱",
+        "射频",
+        "trapping",
+        "RF",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "RTRAP1": {
+      "description_zh": "脉冲 IV 第一陷阱网络电阻",
+      "declared_unit": "ohm",
+      "unit": "ohm",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap Network1 Resistance",
+        "脉冲 IV 第一陷阱网络电阻"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "RTRAP2": {
+      "description_zh": "脉冲 IV 第二陷阱网络电阻",
+      "declared_unit": "ohm",
+      "unit": "ohm",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap Network2 Resistance",
+        "脉冲 IV 第二陷阱网络电阻"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CTRAP1": {
+      "description_zh": "脉冲 IV 第一陷阱网络电容",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap Network1 Capacitance",
+        "脉冲 IV 第一陷阱网络电容"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "deferred_trap_dynamics"
+        }
+      }
+    },
+    "CTRAP2": {
+      "description_zh": "脉冲 IV 第二陷阱网络电容",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap Network2 Capacitance",
+        "脉冲 IV 第二陷阱网络电容"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "deferred_trap_dynamics"
+        }
+      }
+    },
+    "A1": {
+      "description_zh": "脉冲 IV 第一陷阱网络的乘法系数；手册将其列为对截止电压的贡献",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Multiplication factor [1st network]",
+        "脉冲 IV 第一陷阱网络的乘法系数；手册将其列为对截止电压的贡献",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VOFFTR": {
+      "description_zh": "脉冲 IV 第二陷阱网络对截止电压的贡献系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap contribution to voff [2nd network]",
+        "脉冲 IV 第二陷阱网络对截止电压的贡献系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CDSCDTR": {
+      "description_zh": "脉冲 IV 第二陷阱网络对 CDSCD 的贡献系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap contribution to cdscd [2nd network]",
+        "脉冲 IV 第二陷阱网络对 CDSCD 的贡献系数"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ETA0TR": {
+      "description_zh": "脉冲 IV 第二陷阱网络对 DIBL 的贡献系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap contribution to DIBL [2nd network]",
+        "脉冲 IV 第二陷阱网络对 DIBL 的贡献系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "RONTR1": {
+      "description_zh": "第一陷阱网络对导通电阻的贡献系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap contribution to RON [1st network]",
+        "第一陷阱网络对导通电阻的贡献系数"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "RONTR2": {
+      "description_zh": "第二陷阱网络对导通电阻的贡献系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap contribution to RON [2nd network]",
+        "第二陷阱网络对导通电阻的贡献系数"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "RONTR3": {
+      "description_zh": "陷阱引起的偏置无关导通电阻贡献系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          2
+        ]
+      },
+      "aliases": [
+        "Trap contribution to RON",
+        "陷阱引起的偏置无关导通电阻贡献系数"
+      ],
+      "topics": [
+        "陷阱",
+        "脉冲 IV",
+        "trapping",
+        "pulsed IV",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    "RTRAP3": {
+      "description_zh": "功率器件动态导通电阻陷阱网络电阻",
+      "declared_unit": "ohm",
+      "unit": "ohm",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Trap Network Resistance",
+        "功率器件动态导通电阻陷阱网络电阻"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "CTRAP3": {
+      "description_zh": "功率器件动态导通电阻陷阱网络电容",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Trap Network Capacitance",
+        "功率器件动态导通电阻陷阱网络电容"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "deferred_trap_dynamics"
+        }
+      }
+    },
+    "VATRAP": {
+      "description_zh": "陷阱节点电压 V(trap1) 的缩放除数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Division factor for V[trap1]",
+        "陷阱节点电压 V(trap1) 的缩放除数"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "WD": {
+      "description_zh": "VDLR1 对漏栅电压 Vdg 的弱依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Weak dependence of vdlr1 on Vdg",
+        "VDLR1 对漏栅电压 Vdg 的弱依赖系数"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "VDLR1": {
+      "description_zh": "动态导通电阻陷阱模型第一区域斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Slope for region one",
+        "动态导通电阻陷阱模型第一区域斜率"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "VDLR2": {
+      "description_zh": "动态导通电阻陷阱模型第二区域斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Slope for region two",
+        "动态导通电阻陷阱模型第二区域斜率"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "TALPHA": {
+      "description_zh": "动态导通电阻陷阱模型的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Temperature dependence Coefficient",
+        "动态导通电阻陷阱模型的温度依赖系数"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "温度",
+        "temperature",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "deferred_trap_dynamics"
+        }
+      }
+    },
+    "VTB": {
+      "description_zh": "漏栅电压对 Von 影响的分段转折点",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "TRAPMOD": [
+          3
+        ]
+      },
+      "aliases": [
+        "Break Point for Vdg effect on Von",
+        "漏栅电压对 Von 影响的分段转折点"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "DELTAX": {
+      "description_zh": "动态导通电阻陷阱模型平滑参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "TRAPMOD": [
+          1,
+          3
+        ]
+      },
+      "aliases": [
+        "Smoothing parameter",
+        "动态导通电阻陷阱模型平滑参数"
+      ],
+      "topics": [
+        "陷阱",
+        "动态导通电阻",
+        "dynamic on resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "trap_dynamics",
+          "dependencies": {
+            "TRAPMOD": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    "FP1MOD": {
+      "description_zh": "场板 1 模型选择器（无场板、栅场板或源场板）",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Field Plate Model Selector [0:No FP; 1:Gate FP; 2:Source FP;]",
+        "场板 1 模型选择器（无场板、栅场板或源场板）"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        }
+      }
+    },
+    "FP2MOD": {
+      "description_zh": "场板 2 模型选择器（无场板、栅场板或源场板）",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Field Plate Model Selector [0:No FP; 1:Gate FP; 2:Source FP;]",
+        "场板 2 模型选择器（无场板、栅场板或源场板）"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        }
+      }
+    },
+    "FP3MOD": {
+      "description_zh": "场板 3 模型选择器（无场板、栅场板或源场板）",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Field Plate Model Selector [0:No FP; 1:Gate FP; 2:Source FP;]",
+        "场板 3 模型选择器（无场板、栅场板或源场板）"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        }
+      }
+    },
+    "FP4MOD": {
+      "description_zh": "场板 4 模型选择器（无场板、栅场板或源场板）",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Field Plate Model Selector [0:No FP; 1:Gate FP; 2:Source FP;]",
+        "场板 4 模型选择器（无场板、栅场板或源场板）"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        }
+      }
+    },
+    "IMINFP1": {
+      "description_zh": "场板 1 区域最小漏极电流参数",
+      "declared_unit": "A",
+      "unit": "A",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Minimum Drain Current FP1 region",
+        "场板 1 区域最小漏极电流参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VOFFFP1": {
+      "description_zh": "场板 1 区域截止电压",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "voff for FP1",
+        "场板 1 区域截止电压",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "DFP1": {
+      "description_zh": "场板 1 区域到二维电子气的距离",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Distance of FP1 from 2-DEG Charge",
+        "场板 1 区域到二维电子气的距离"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "二维电子气",
+        "2DEG",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "LFP1": {
+      "description_zh": "场板 1 区域长度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Length of FP1",
+        "场板 1 区域长度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "KTFP1": {
+      "description_zh": "场板 1 区域截止电压的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Temperature Dependence for vofffp1",
+        "场板 1 区域截止电压的温度依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "温度",
+        "temperature",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "fieldplate_temperature"
+        },
+        "pulse": {
+          "mechanism": "field_plate_temperature"
+        }
+      }
+    },
+    "U0FP1": {
+      "description_zh": "场板 1 区域载流子迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "FP1 region mobility",
+        "场板 1 区域载流子迁移率"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VSATFP1": {
+      "description_zh": "场板 1 区域载流子饱和速度",
+      "declared_unit": "m/s",
+      "unit": "m/s",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Saturation Velocity of FP1 region",
+        "场板 1 区域载流子饱和速度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "速度饱和",
+        "saturation velocity",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "NFACTORFP1": {
+      "description_zh": "场板 1 区域亚阈值斜率参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope parameters for FP1",
+        "场板 1 区域亚阈值斜率参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CDSCDFP1": {
+      "description_zh": "场板 1 区域漏极电压引起的亚阈值斜率变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope Change due to Drain Voltage for FP1",
+        "场板 1 区域漏极电压引起的亚阈值斜率变化系数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ETA0FP1": {
+      "description_zh": "场板 1 区域漏致势垒降低 DIBL 系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Parameter for FP1",
+        "场板 1 区域漏致势垒降低 DIBL 系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VDSCALEFP1": {
+      "description_zh": "场板 1 区域DIBL 漏极电压缩放参数",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Scaling VDS for FP1",
+        "场板 1 区域DIBL 漏极电压缩放参数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA0FP1": {
+      "description_zh": "场板 1 区域薛定谔–泊松解参数 GAMMA0",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP1",
+        "场板 1 区域薛定谔–泊松解参数 GAMMA0"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA1FP1": {
+      "description_zh": "场板 1 区域薛定谔–泊松解参数 GAMMA1",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP1",
+        "场板 1 区域薛定谔–泊松解参数 GAMMA1"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "IMINFP2": {
+      "description_zh": "场板 2 区域最小漏极电流参数",
+      "declared_unit": "A",
+      "unit": "A",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Minimum Drain Current FP2 region",
+        "场板 2 区域最小漏极电流参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VOFFFP2": {
+      "description_zh": "场板 2 区域截止电压",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "voff for FP2",
+        "场板 2 区域截止电压",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "DFP2": {
+      "description_zh": "场板 2 区域到二维电子气的距离",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Distance of FP2 from 2-DEG Charge",
+        "场板 2 区域到二维电子气的距离"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "二维电子气",
+        "2DEG",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "LFP2": {
+      "description_zh": "场板 2 区域长度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Length of FP2",
+        "场板 2 区域长度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "KTFP2": {
+      "description_zh": "场板 2 区域截止电压的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Temperature Dependence for vofffp2",
+        "场板 2 区域截止电压的温度依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "温度",
+        "temperature",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "fieldplate_temperature"
+        },
+        "pulse": {
+          "mechanism": "field_plate_temperature"
+        }
+      }
+    },
+    "U0FP2": {
+      "description_zh": "场板 2 区域载流子迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Carrier mobility of FP2 region",
+        "场板 2 区域载流子迁移率"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VSATFP2": {
+      "description_zh": "场板 2 区域载流子饱和速度",
+      "declared_unit": "m/s",
+      "unit": "m/s",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Saturation velocity of FP2 region",
+        "场板 2 区域载流子饱和速度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "速度饱和",
+        "saturation velocity",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "NFACTORFP2": {
+      "description_zh": "场板 2 区域亚阈值斜率参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope parameters for FP2",
+        "场板 2 区域亚阈值斜率参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CDSCDFP2": {
+      "description_zh": "场板 2 区域漏极电压引起的亚阈值斜率变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope Change due to Drain Voltage for FP2",
+        "场板 2 区域漏极电压引起的亚阈值斜率变化系数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ETA0FP2": {
+      "description_zh": "场板 2 区域漏致势垒降低 DIBL 系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Parameter for FP2",
+        "场板 2 区域漏致势垒降低 DIBL 系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VDSCALEFP2": {
+      "description_zh": "场板 2 区域DIBL 漏极电压缩放参数",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Scaling VDS for FP2",
+        "场板 2 区域DIBL 漏极电压缩放参数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA0FP2": {
+      "description_zh": "场板 2 区域薛定谔–泊松解参数 GAMMA0",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP2",
+        "场板 2 区域薛定谔–泊松解参数 GAMMA0"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA1FP2": {
+      "description_zh": "场板 2 区域薛定谔–泊松解参数 GAMMA1",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP2",
+        "场板 2 区域薛定谔–泊松解参数 GAMMA1"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "IMINFP3": {
+      "description_zh": "场板 3 区域最小漏极电流参数",
+      "declared_unit": "A",
+      "unit": "A",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Minimum Drain Current FP3 region",
+        "场板 3 区域最小漏极电流参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VOFFFP3": {
+      "description_zh": "场板 3 区域截止电压",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "voff for FP3",
+        "场板 3 区域截止电压",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "DFP3": {
+      "description_zh": "场板 3 区域到二维电子气的距离",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Distance of FP3 from 2-DEG Charge",
+        "场板 3 区域到二维电子气的距离"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "二维电子气",
+        "2DEG",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "LFP3": {
+      "description_zh": "场板 3 区域长度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Length of FP3",
+        "场板 3 区域长度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "KTFP3": {
+      "description_zh": "场板 3 区域截止电压的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Temperature Dependence for vofffp3",
+        "场板 3 区域截止电压的温度依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "温度",
+        "temperature",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "fieldplate_temperature"
+        },
+        "pulse": {
+          "mechanism": "field_plate_temperature"
+        }
+      }
+    },
+    "U0FP3": {
+      "description_zh": "场板 3 区域载流子迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "FP3 region mobility",
+        "场板 3 区域载流子迁移率"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VSATFP3": {
+      "description_zh": "场板 3 区域载流子饱和速度",
+      "declared_unit": "m/s",
+      "unit": "m/s",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Saturation Velocity of FP3 region",
+        "场板 3 区域载流子饱和速度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "速度饱和",
+        "saturation velocity",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "NFACTORFP3": {
+      "description_zh": "场板 3 区域亚阈值斜率参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope parameters for FP3",
+        "场板 3 区域亚阈值斜率参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CDSCDFP3": {
+      "description_zh": "场板 3 区域漏极电压引起的亚阈值斜率变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope Change due to Drain Voltage for FP3",
+        "场板 3 区域漏极电压引起的亚阈值斜率变化系数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ETA0FP3": {
+      "description_zh": "场板 3 区域漏致势垒降低 DIBL 系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Parameter for FP3",
+        "场板 3 区域漏致势垒降低 DIBL 系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VDSCALEFP3": {
+      "description_zh": "场板 3 区域DIBL 漏极电压缩放参数",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Scaling VDS for FP3",
+        "场板 3 区域DIBL 漏极电压缩放参数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA0FP3": {
+      "description_zh": "场板 3 区域薛定谔–泊松解参数 GAMMA0",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP3",
+        "场板 3 区域薛定谔–泊松解参数 GAMMA0"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA1FP3": {
+      "description_zh": "场板 3 区域薛定谔–泊松解参数 GAMMA1",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP3",
+        "场板 3 区域薛定谔–泊松解参数 GAMMA1"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "IMINFP4": {
+      "description_zh": "场板 4 区域最小漏极电流参数",
+      "declared_unit": "A",
+      "unit": "A",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Minimum Drain Current FP4 region",
+        "场板 4 区域最小漏极电流参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VOFFFP4": {
+      "description_zh": "场板 4 区域截止电压",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "voff for FP4",
+        "场板 4 区域截止电压",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "DFP4": {
+      "description_zh": "场板 4 区域到二维电子气的距离",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Distance of FP4 from 2-DEG Charge",
+        "场板 4 区域到二维电子气的距离"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "二维电子气",
+        "2DEG",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "LFP4": {
+      "description_zh": "场板 4 区域长度",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Length of FP4",
+        "场板 4 区域长度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "known_structure",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "KTFP4": {
+      "description_zh": "场板 4 区域截止电压的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Temperature Dependence for vofffp4",
+        "场板 4 区域截止电压的温度依赖系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "温度",
+        "temperature",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "fieldplate_temperature"
+        },
+        "pulse": {
+          "mechanism": "field_plate_temperature"
+        }
+      }
+    },
+    "U0FP4": {
+      "description_zh": "场板 4 区域载流子迁移率",
+      "declared_unit": "m^2/(V * s)",
+      "unit": "m^2/(V * s)",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "FP4 region mobility",
+        "场板 4 区域载流子迁移率"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "迁移率",
+        "mobility",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VSATFP4": {
+      "description_zh": "场板 4 区域载流子饱和速度",
+      "declared_unit": "m/s",
+      "unit": "m/s",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Saturation Velocity of FP4 region",
+        "场板 4 区域载流子饱和速度"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "速度饱和",
+        "saturation velocity",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "NFACTORFP4": {
+      "description_zh": "场板 4 区域亚阈值斜率参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope parameters for FP4",
+        "场板 4 区域亚阈值斜率参数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CDSCDFP4": {
+      "description_zh": "场板 4 区域漏极电压引起的亚阈值斜率变化系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Sub-voff Slope Change due to Drain Voltage for FP4",
+        "场板 4 区域漏极电压引起的亚阈值斜率变化系数"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "亚阈值斜率",
+        "subthreshold slope",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ETA0FP4": {
+      "description_zh": "场板 4 区域漏致势垒降低 DIBL 系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Parameter for FP4",
+        "场板 4 区域漏致势垒降低 DIBL 系数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "VDSCALEFP4": {
+      "description_zh": "场板 4 区域DIBL 漏极电压缩放参数",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "DIBL Scaling VDS for FP4",
+        "场板 4 区域DIBL 漏极电压缩放参数",
+        "阈值电压",
+        "threshold voltage"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "漏致势垒降低",
+        "DIBL",
+        "阈值",
+        "截止电压",
+        "threshold",
+        "cut-off voltage",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA0FP4": {
+      "description_zh": "场板 4 区域薛定谔–泊松解参数 GAMMA0",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP4",
+        "场板 4 区域薛定谔–泊松解参数 GAMMA0"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "GAMMA1FP4": {
+      "description_zh": "场板 4 区域薛定谔–泊松解参数 GAMMA1",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Schrodinger-Poisson solution parameter for FP4",
+        "场板 4 区域薛定谔–泊松解参数 GAMMA1"
+      ],
+      "topics": [
+        "场板",
+        "field plate",
+        "表面势",
+        "Schrodinger-Poisson",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CGSO": {
+      "description_zh": "栅源重叠电容",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Gate-source overlap capacitance",
+        "栅源重叠电容"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "external_overlap",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "direct_branch": "外部 g-s；I(g,s) += ddt(CGSO*V(g,s))。",
+          "port_equivalence_group": "gate_source_parallel_when_rgate_disabled"
+        },
+        "s_temperature": {
+          "mechanism": "overlap_charge"
+        }
+      }
+    },
+    "CGDO": {
+      "description_zh": "栅漏重叠电容",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Gate-drain overlap capacitance",
+        "栅漏重叠电容"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "external_overlap",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "direct_branch": "外部 g-d；I(g,d) += ddt(qdov)，qdov 同时含 CGDL 的偏压调制。"
+        },
+        "s_temperature": {
+          "mechanism": "overlap_charge"
+        }
+      }
+    },
+    "CDSO": {
+      "description_zh": "漏源电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Cds capacitance parameter",
+        "漏源电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "external_overlap",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "direct_branch": "外部 d-s；I(d,s) += ddt(CDSO*V(d,s))。",
+          "port_equivalence_group": "drain_source_parallel"
+        },
+        "s_temperature": {
+          "mechanism": "overlap_charge"
+        }
+      }
+    },
+    "CGDL": {
+      "description_zh": "栅漏重叠电容的漏源电压依赖参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Vds bias dependence of parasitic gate drain overlap capacitance",
+        "栅漏重叠电容的漏源电压依赖参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "voltage_dependent_overlap",
+          "dependencies": {},
+          "unit_note": "官方声明标签为 F；在 CGDO-CGDL*VdseffCV 中应按 F/V 解释量纲，保持源码原数值输入。",
+          "direct_branch": "外部 g-d 的 qdov；经 V(d,s) 调制，交流响应取整个电荷的偏导。"
+        },
+        "s_temperature": {
+          "mechanism": "overlap_charge"
+        }
+      }
+    },
+    "VDSATCV": {
+      "description_zh": "电容模型中漏侧饱和电压",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {},
+      "aliases": [
+        "Saturation voltage on drain side in CV Model",
+        "电容模型中漏侧饱和电压"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "voltage_dependent_overlap",
+          "dependencies": {},
+          "direct_branch": "外部 g-d 的 qdov；通过 VdseffCV 起作用，CGDL=0 时此路径消失。"
+        },
+        "s_temperature": {
+          "mechanism": "overlap_charge"
+        }
+      }
+    },
+    "CBDO": {
+      "description_zh": "衬底与漏极间的电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Substrate capacitance parameter",
+        "衬底与漏极间的电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "external_overlap",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "port_equivalence_group": "drain_source_parallel"
+        },
+        "s_temperature": {
+          "mechanism": "substrate_charge"
+        }
+      }
+    },
+    "CBSO": {
+      "description_zh": "衬底与源极间的电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Substrate capacitance parameter",
+        "衬底与源极间的电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "external_overlap",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。"
+        },
+        "s_temperature": {
+          "mechanism": "substrate_charge"
+        }
+      }
+    },
+    "CBGO": {
+      "description_zh": "衬底与栅极间的电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Substrate capacitance parameter",
+        "衬底与栅极间的电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "external_overlap",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "port_equivalence_group": "gate_source_parallel_when_rgate_disabled"
+        },
+        "s_temperature": {
+          "mechanism": "substrate_charge"
+        }
+      }
+    },
+    "CFG": {
+      "description_zh": "栅极边缘电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Fringing capacitance parameter",
+        "栅极边缘电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "constant_fringe",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "port_equivalence_group": "gate_source_parallel_when_rgate_disabled"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "CFD": {
+      "description_zh": "漏极边缘电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Fringing capacitance parameter",
+        "漏极边缘电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "constant_fringe",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "port_equivalence_group": "drain_source_parallel"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "CFGD": {
+      "description_zh": "栅漏边缘电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Fringing capacitance parameter",
+        "栅漏边缘电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "voltage_dependent_fringe",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "direct_branch": "外部 g-d 的 ddt(qfr)，以及外部 g-s 的 ddt(CFGD*V(g,s))。"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "CFGDSM": {
+      "description_zh": "边缘电容平滑参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Capacitance smoothing parameter",
+        "边缘电容平滑参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "voltage_dependent_fringe",
+          "dependencies": {},
+          "unit_note": "官方声明标签为 F；hypmax 内与电荷差平方相加，方程量纲 C^2，保持源码原数值输入。",
+          "direct_branch": "外部 g-d 的 ddt(qfr)；平滑电荷转移，并非单独的恒定电容。"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "CFGD0": {
+      "description_zh": "栅漏边缘电容参数 CFGD0",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Fringing capacitance parameter",
+        "栅漏边缘电容参数 CFGD0"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "voltage_dependent_fringe",
+          "dependencies": {},
+          "unit_note": "官方声明标签为 F；实际为 qfr 的电荷偏置项，方程量纲 C，保持源码原数值输入。",
+          "direct_branch": "外部 g-d 的 ddt(qfr)；电荷偏置经平滑与偏压形成交流响应。"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "CJ0": {
+      "description_zh": "零偏置耗尽电容参数",
+      "declared_unit": "F",
+      "unit": "F",
+      "dependencies": {},
+      "aliases": [
+        "Zero bias depletion capacitance",
+        "零偏置耗尽电容参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "depletion_charge",
+          "dependencies": {},
+          "unit_note": "原模型数值按完整卡输入；显式外部电荷支路不另乘 W*NF，也不按总栅宽再次缩放。",
+          "direct_branch": "外部 s-d；I(s,d) += ddt(Qdep)，不是直接 g-d 并联支路。"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "VBI": {
+      "description_zh": "内建电势",
+      "declared_unit": "V",
+      "unit": "V",
+      "dependencies": {},
+      "aliases": [
+        "Built in potential",
+        "内建电势"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "depletion_charge",
+          "dependencies": {},
+          "direct_branch": "外部 s-d 的 Qdep 形状；不是直接 g-d 并联支路。"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "KTVBI": {
+      "description_zh": "内建电势的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Temperature dependence of built in potential",
+        "内建电势的温度依赖系数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "温度",
+        "temperature",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "charge_temperature"
+        }
+      }
+    },
+    "KTCFG": {
+      "description_zh": "栅极边缘电容的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Temperature dependence of Fringing capacitance",
+        "栅极边缘电容的温度依赖系数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "温度",
+        "temperature",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "charge_temperature"
+        }
+      }
+    },
+    "KTCFGD": {
+      "description_zh": "栅漏边缘电容的温度依赖系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Temperature dependence of Fringing capacitance",
+        "栅漏边缘电容的温度依赖系数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "温度",
+        "temperature",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "temperature_and_thermal",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "charge_temperature"
+        }
+      }
+    },
+    "MZ": {
+      "description_zh": "耗尽电容梯度因子",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Grading factor of depletion capacitance",
+        "耗尽电容梯度因子"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "depletion_charge",
+          "dependencies": {},
+          "direct_branch": "外部 s-d 的 Qdep 形状；不是直接 g-d 并联支路。"
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "AJ": {
+      "description_zh": "正向偏置区耗尽电容限幅因子",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Limiting factor of depletion capacitance in forward bias region",
+        "正向偏置区耗尽电容限幅因子"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "depletion_charge",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "DJ": {
+      "description_zh": "漏侧接入区电容高漏压衰减拟合参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Fitting parameter",
+        "漏侧接入区电容高漏压衰减拟合参数"
+      ],
+      "topics": [
+        "电容",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "depletion_charge",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "fringe_depletion_charge"
+        }
+      }
+    },
+    "ADOSI": {
+      "description_zh": "本征沟道反型区量子效应前因子，兼作开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Quantum mechanical effect pre-factor cum switch in inversion",
+        "本征沟道反型区量子效应前因子，兼作开关"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_charge_centroid",
+          "dependencies": {},
+          "unit_note": "源码标签为空；EPSILON/(TBAR+ADOSI/(1+...)) 中 ADOSI 为长度尺度。"
+        },
+        "s_temperature": {
+          "mechanism": "charge_centroid"
+        }
+      }
+    },
+    "BDOSI": {
+      "description_zh": "本征沟道电荷质心参数，控制量子效应下 CV 曲线斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Charge centroid parameter - slope of CV curve under QME in inversion",
+        "本征沟道电荷质心参数，控制量子效应下 CV 曲线斜率"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_charge_centroid",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "charge_centroid"
+        }
+      }
+    },
+    "QM0I": {
+      "description_zh": "本征沟道电荷质心参数，设置反型区量子效应起点",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Charge centroid parameter - starting point for QME in inversion",
+        "本征沟道电荷质心参数，设置反型区量子效应起点"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_charge_centroid",
+          "dependencies": {},
+          "unit_note": "源码含 1e26*t3/QM0I；不能把旧手册默认或工程搜索域当作已验证的 CV 激发尺度。"
+        },
+        "s_temperature": {
+          "mechanism": "charge_centroid"
+        }
+      }
+    },
+    "ADOSFP1": {
+      "description_zh": "场板 1 区域反型区量子效应前因子，兼作开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Quantum mechanical effect pre-factor cum switch in inversion",
+        "场板 1 区域反型区量子效应前因子，兼作开关"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "BDOSFP1": {
+      "description_zh": "场板 1 区域电荷质心参数，控制量子效应下 CV 曲线斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - slope of CV curve under QME in inversion",
+        "场板 1 区域电荷质心参数，控制量子效应下 CV 曲线斜率"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "QM0FP1": {
+      "description_zh": "场板 1 区域电荷质心参数，设置反型区量子效应起点",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - starting point for QME in inversion",
+        "场板 1 区域电荷质心参数，设置反型区量子效应起点"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ADOSFP2": {
+      "description_zh": "场板 2 区域反型区量子效应前因子，兼作开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Quantum mechanical effect pre-factor cum switch in inversion",
+        "场板 2 区域反型区量子效应前因子，兼作开关"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "BDOSFP2": {
+      "description_zh": "场板 2 区域电荷质心参数，控制量子效应下 CV 曲线斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - slope of CV curve under QME in inversion",
+        "场板 2 区域电荷质心参数，控制量子效应下 CV 曲线斜率"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "QM0FP2": {
+      "description_zh": "场板 2 区域电荷质心参数，设置反型区量子效应起点",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - starting point for QME in inversion",
+        "场板 2 区域电荷质心参数，设置反型区量子效应起点"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ADOSFP3": {
+      "description_zh": "场板 3 区域反型区量子效应前因子，兼作开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Quantum mechanical effect pre-factor cum switch in inversion",
+        "场板 3 区域反型区量子效应前因子，兼作开关"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "BDOSFP3": {
+      "description_zh": "场板 3 区域电荷质心参数，控制量子效应下 CV 曲线斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - slope of CV curve under QME in inversion",
+        "场板 3 区域电荷质心参数，控制量子效应下 CV 曲线斜率"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "QM0FP3": {
+      "description_zh": "场板 3 区域电荷质心参数，设置反型区量子效应起点",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - starting point for QME in inversion",
+        "场板 3 区域电荷质心参数，设置反型区量子效应起点"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "ADOSFP4": {
+      "description_zh": "场板 4 区域反型区量子效应前因子，兼作开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Quantum mechanical effect pre-factor cum switch in inversion",
+        "场板 4 区域反型区量子效应前因子，兼作开关"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "BDOSFP4": {
+      "description_zh": "场板 4 区域电荷质心参数，控制量子效应下 CV 曲线斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - slope of CV curve under QME in inversion",
+        "场板 4 区域电荷质心参数，控制量子效应下 CV 曲线斜率"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "QM0FP4": {
+      "description_zh": "场板 4 区域电荷质心参数，设置反型区量子效应起点",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Charge centroid parameter - starting point for QME in inversion",
+        "场板 4 区域电荷质心参数，设置反型区量子效应起点"
+      ],
+      "topics": [
+        "量子效应",
+        "电荷质心",
+        "quantum mechanical effects",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_quantum_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CFP1SCALE": {
+      "description_zh": "场板 1 下电荷耦合缩放系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP1MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Coupling of charge under FP1",
+        "场板 1 下电荷耦合缩放系数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CFP2SCALE": {
+      "description_zh": "场板 2 下电荷耦合缩放系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP2MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Coupling of charge under FP2",
+        "场板 2 下电荷耦合缩放系数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CFP3SCALE": {
+      "description_zh": "场板 3 下电荷耦合缩放系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP3MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Coupling of charge under FP3",
+        "场板 3 下电荷耦合缩放系数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CFP4SCALE": {
+      "description_zh": "场板 4 下电荷耦合缩放系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {
+        "FP4MOD": [
+          1,
+          2
+        ]
+      },
+      "aliases": [
+        "Coupling of charge under FP4",
+        "场板 4 下电荷耦合缩放系数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CSUBSCALEI": {
+      "description_zh": "本征沟道衬底电容缩放参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub Capacitance scaling parameter",
+        "本征沟道衬底电容缩放参数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "intrinsic_substrate_coupling",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "substrate_charge"
+        }
+      }
+    },
+    "CSUBSCALE1": {
+      "description_zh": "场板 1 区域衬底电容缩放参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub Capacitance scaling parameter",
+        "场板 1 区域衬底电容缩放参数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_1",
+          "dependencies": {
+            "FP1MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CSUBSCALE2": {
+      "description_zh": "场板 2 区域衬底电容缩放参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub Capacitance scaling parameter",
+        "场板 2 区域衬底电容缩放参数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_2",
+          "dependencies": {
+            "FP2MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CSUBSCALE3": {
+      "description_zh": "场板 3 区域衬底电容缩放参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub Capacitance scaling parameter",
+        "场板 3 区域衬底电容缩放参数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_3",
+          "dependencies": {
+            "FP3MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "CSUBSCALE4": {
+      "description_zh": "场板 4 区域衬底电容缩放参数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Sub Capacitance scaling parameter",
+        "场板 4 区域衬底电容缩放参数"
+      ],
+      "topics": [
+        "电荷耦合",
+        "衬底电容",
+        "cross coupling",
+        "电容",
+        "capacitance",
+        "CV",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "field_plate_coupling_4",
+          "dependencies": {
+            "FP4MOD": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "RGATEMOD": {
+      "description_zh": "栅电阻模型开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Switch to turn on/off gate Resistance",
+        "栅电阻模型开关"
+      ],
+      "topics": [
+        "栅电阻",
+        "gate resistance",
+        "电阻",
+        "resistance",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "gate_impedance"
+        }
+      }
+    },
+    "XGW": {
+      "description_zh": "栅接触中心到器件边缘的距离",
+      "declared_unit": "m",
+      "unit": "m",
+      "dependencies": {
+        "RGATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Distance from gate contact centre to dev edge",
+        "栅接触中心到器件边缘的距离"
+      ],
+      "topics": [
+        "栅电阻",
+        "gate resistance",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_impedance",
+          "dependencies": {
+            "RGATEMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "gate_impedance"
+        }
+      }
+    },
+    "NGCON": {
+      "description_zh": "栅接触数目",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Number of gate contacts",
+        "栅接触数目"
+      ],
+      "topics": [
+        "栅电阻",
+        "gate resistance",
+        "几何",
+        "geometry",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "geometry",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_impedance",
+          "dependencies": {}
+        },
+        "s_temperature": {
+          "mechanism": "gate_impedance"
+        }
+      }
+    },
+    "RSHG": {
+      "description_zh": "栅极方块电阻",
+      "declared_unit": "ohm/square",
+      "unit": "ohm/square",
+      "dependencies": {
+        "RGATEMOD": [
+          1
+        ]
+      },
+      "aliases": [
+        "Gate sheet resistance",
+        "栅极方块电阻"
+      ],
+      "topics": [
+        "栅电阻",
+        "gate resistance",
+        "电阻",
+        "resistance",
+        "CV",
+        "capacitance",
+        "电容机制"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "gate_impedance",
+          "dependencies": {
+            "RGATEMOD": [
+              1
+            ]
+          }
+        },
+        "s_temperature": {
+          "mechanism": "gate_impedance"
+        }
+      }
+    },
+    "FNMOD": {
+      "description_zh": "闪烁噪声模型开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Switch to turn Flicker Noise Model  ON [fnmod=1] or OFF [fnmod=0]",
+        "闪烁噪声模型开关"
+      ],
+      "topics": [
+        "噪声",
+        "noise",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "TNMOD": {
+      "description_zh": "热噪声模型开关",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Switch to turn Thermal Noise Model  ON [tnmod=1] or OFF [tnmod=0]",
+        "热噪声模型开关"
+      ],
+      "topics": [
+        "噪声",
+        "noise",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "NOIA": {
+      "description_zh": "闪烁噪声参数 NOIA",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Flicker Noise parameter",
+        "闪烁噪声参数 NOIA"
+      ],
+      "topics": [
+        "噪声",
+        "noise"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "NOIB": {
+      "description_zh": "闪烁噪声参数 NOIB",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Flicker Noise parameter",
+        "闪烁噪声参数 NOIB"
+      ],
+      "topics": [
+        "噪声",
+        "noise"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "NOIC": {
+      "description_zh": "闪烁噪声参数 NOIC",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Flicker Noise parameter",
+        "闪烁噪声参数 NOIC"
+      ],
+      "topics": [
+        "噪声",
+        "noise"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "EF": {
+      "description_zh": "噪声频率指数，决定对数坐标中的斜率",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Exponent of frequency---Determines slope in log plot",
+        "噪声频率指数，决定对数坐标中的斜率"
+      ],
+      "topics": [
+        "噪声",
+        "noise"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "TNSC": {
+      "description_zh": "热噪声缩放系数",
+      "declared_unit": "",
+      "unit": "",
+      "dependencies": {},
+      "aliases": [
+        "Thermal noise scaling parameter",
+        "热噪声缩放系数"
+      ],
+      "topics": [
+        "噪声",
+        "noise"
+      ],
+      "physical_category": "material_electrical",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "noise_only",
+          "dependencies": {}
+        }
+      }
+    },
+    "GDSMIN": {
+      "description_zh": "用于电流收敛的最小电导参数",
+      "declared_unit": "S",
+      "unit": "S",
+      "dependencies": {},
+      "aliases": [
+        "Convergence Parameter",
+        "用于电流收敛的最小电导参数"
+      ],
+      "topics": [
+        "收敛",
+        "convergence",
+        "模型选项",
+        "model option"
+      ],
+      "physical_category": "model_option",
+      "domain_relations": {
+        "cv": {
+          "mechanism": "model_configuration",
+          "dependencies": {}
+        }
+      }
+    }
+  }
+}

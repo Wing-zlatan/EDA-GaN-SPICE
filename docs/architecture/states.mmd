@@ -1,0 +1,18 @@
+flowchart TB
+  START([START]) --> R["review\n生成事实包；检查收尾窗口"]
+  R -->|需要新决策| A["agent\nDeepAgent 查询、分析、提交动作"]
+  R -->|已有决定 / 预算收尾| RR["review_result\n保存会话；检查动作提交回执"]
+  A --> RR
+  RR -->|没有有效动作| M["remind\n补充动作要求，继续同一会话"]
+  M --> A
+  RR -->|数值动作| E["execute\n执行 pending；保存结果\n更新候选、预算和 event_id"]
+  RR -->|结束提议尚未审查| O["outer_review\n独立 LLM 审查\n保存 accept / reason"]
+  O -->|执行层处理审查结果| E
+  E -->|继续 / 正常结束被拒绝| R
+  E -->|交付完成或停止状态| END([END])
+  RR -->|宿主已置终态| END
+  classDef state fill:#EDF4FA,stroke:#0072B2,color:#111111;
+  classDef llm fill:#EFF7F1,stroke:#009E73,color:#111111;
+  classDef decision fill:#FFF4EA,stroke:#D55E00,color:#111111;
+  class R,RR,M,E state;
+  class A,O llm;

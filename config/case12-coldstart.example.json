@@ -1,0 +1,41 @@
+{
+  "design": "explicit",
+  "root": "../../runs/case12-coldstart",
+  "runtime_config": "runtime.example.json",
+  "mean_rms_target": 0.0005,
+  "wall_seconds": 14400,
+  "final_reserve_seconds": 900,
+  "workers": 4,
+  "token_limit": 100000000,
+  "inputs": {
+    "case1": {
+      "case": "case1",
+      "manifest": "../inputs/case1/manifest.json",
+      "card": "../inputs/case1/pool/default.json"
+    },
+    "case2": {
+      "case": "case2",
+      "manifest": "../inputs/case2/manifest.json",
+      "card": "../inputs/case2/pool/default.json"
+    }
+  },
+  "arms": [
+    {
+      "name": "case1-flash",
+      "case": "case1",
+      "input": "case1",
+      "model": "deepseek-flash",
+      "gui_port": 24981,
+      "engine_port": 30200
+    },
+    {
+      "name": "case2-flash",
+      "case": "case2",
+      "input": "case2",
+      "model": "deepseek-flash",
+      "gui_port": 25181,
+      "engine_port": 30600
+    }
+  ],
+  "final_backend": "ngspice"
+}

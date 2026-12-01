@@ -1,0 +1,10 @@
+{
+  "ngspice_executable": "../../dependencies/ngspice/bin/ngspice",
+  "osdi_model": "../../dependencies/asmhemt/asmhemt_1010.osdi",
+  "meqlab_home": "../../dependencies/MS-MeQLab",
+  "native_support": "../../dependencies/native-support",
+  "pmms_python": "../../dependencies/pmms-python/bin/python",
+  "display": "",
+  "xauthority": null,
+  "license_guard": "../../dependencies/native-support/license-guard/license-guard.jar"
+}

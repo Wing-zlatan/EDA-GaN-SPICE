@@ -1,0 +1,26 @@
+flowchart TB
+  IN["case1_agent.py prepare / run\n输入：视图与工况、完整初始卡、模型与预算配置"]
+  FACT["外层 LangGraph · review\nCase1Service → 当前事实包 decision-packet\n当前卡与最优卡、逐图误差、上次结果、剩余预算"]
+  AGENT["内层 DeepAgent · agent\n解释残差 → 提出可检验假设\n选择参数组、范围、视图或电路结构"]
+  READ["内层可反复调用的分析工具\ngan_query / gan_evidence：当前数据与响应\ngan_knowledge：模型定义与方法\ngan_run_script：运行诊断脚本"]
+  CONTRACT["提交一个动作 · Case1Service 校验\ngan_fit / gan_evaluate / gan_structure\n明确母卡、选图、参数范围及局部预算\n通过后写入 pending，交回外层"]
+  WORK["外层 execute → case1_jobs 数值进程\nngspice：真实拟合、评价与结构对照\nMeQLab MCP：原生评价；原生 Pulse 拟合\n求解器内部迭代，不逐点请求 LLM"]
+  SCORE["完整评价与候选留优\n同一张卡分别计算正式 / 辅助 / 联合误差\nworking 承接探索；best 按联合目标排序\nformal_best 独立保留正式最优"]
+  FILES["持久化：卡 / 响应 / 评分 / 调用记录\nstate.json + SQLite：任务状态与会话断点"]
+  IN -->|准备任务合同和初始状态| FACT
+  FACT -->|① 当前事实包| AGENT
+  AGENT -->|查询、检索、分析| READ
+  READ -->|数据、方程与诊断结果| AGENT
+  AGENT -->|② 结构化动作请求| CONTRACT
+  CONTRACT -->|③ 已校验的数值作业| WORK
+  WORK -->|④ 完整参数卡和实际响应| SCORE
+  SCORE -->|⑤ 新事件与各类误差反馈| FACT
+  SCORE -->|写入产物与账本| FILES
+  classDef input fill:#F4F5F6,stroke:#737D87,color:#111111;
+  classDef host fill:#EDF4FA,stroke:#0072B2,color:#111111;
+  classDef agent fill:#EFF7F1,stroke:#009E73,color:#111111;
+  classDef numeric fill:#FFF4EA,stroke:#D55E00,color:#111111;
+  class IN,FILES input;
+  class FACT,CONTRACT,SCORE host;
+  class AGENT,READ agent;
+  class WORK numeric;
