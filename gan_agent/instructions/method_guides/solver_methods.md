@@ -4,7 +4,9 @@
 
 ## 默认推进、低收益退出和并行
 
-默认 `solver="least_squares"`、`difference_mode="fixed"`。仅在实际差分异常或求解停滞的证据支持时显式选择下文强化方法，不要求每次动作都叠加它们。
+接口省略选项时仍为 `solver="least_squares"`、`difference_mode="fixed"`。跨机制全图联合精修优先显式请求 `solver="auto"`，以便实际出现步长／代价停止且仍有梯度时继续 IRLS；局部探针不必叠加全部方法。响应尺度差分仍按实际差分异常选择。
+
+UA、UB 的线性差分必须按物理数量级设置，不能因工程范围扩大而产生巨大扰动。可优先参考 UA 的物理增量 `1e-9`、UB 的物理增量 `5e-18`，按当前窗口换算 `diff_steps[name]=物理增量/(upper-lower)`；例如 UA=[0,5e-7] 对应 0.002，UB=[0,1e-16] 对应 0.05。这些是初始差分建议，不是参数初值或离散采样网格；检查实际回执，响应不一致时再调整或使用 response_scaled。UB 任何窗口都不得超过硬上限 1e-15。
 
 `plan.progress` 默认 `window_seconds=300`、`relative_gain=0.001`、`absolute_gain=1e-8`。搜索 best loss 的累计改善超过 `max(absolute_gain, abs(anchor_loss)*relative_gain)` 才更新进展窗口；窗口内没有这种改善则保存最佳卡和响应并返回全图评价。IRLS 用相同幅度标准判断每轮进展，连续三轮无实质改善退出。这是求解资源分配，不改变正式评分或验收阈值。
 

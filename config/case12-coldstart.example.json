@@ -2,7 +2,7 @@
   "design": "explicit",
   "root": "../../runs/case12-coldstart",
   "runtime_config": "runtime.example.json",
-  "mean_rms_target": 0.0005,
+  "mean_rms_target": 0.005,
   "wall_seconds": 14400,
   "final_reserve_seconds": 900,
   "workers": 4,

@@ -58,7 +58,7 @@ python scripts/experiments/case12_experiment.py launch --config config/case12-co
 python scripts/experiments/case12_experiment.py launch --config config/case12-flash.example.json
 ```
 
-两份示例均默认使用 ngspice，每题一路 DeepSeek Flash、每路 4 workers、4 小时主任务预算，包含 900 秒最终核对预留。`mean_rms_target=0.0005` 对应平均误差目标 0.05%。
+两份示例均默认使用 ngspice，每题一路 DeepSeek Flash、每路 4 workers、4 小时主任务预算，包含 900 秒最终核对预留。默认卡配置的 `mean_rms_target=0.005` 对应平均误差目标 0.5%；历史卡池配置保留 0.0005（0.05%）。目标是停止与验收条件，实际是否达到以完整同卡评价为准。
 
 `launch` 返回批次 PID，各题结果写入独立子目录，批次完成后生成 `final-summary.json`。`root` 必须指向新的输出目录；示例中的 `../../runs/...` 相对于 `config/` 解析，位于仓库父目录下的 `runs/`。再次运行时应更换 `root`，保留原有证据。
 
