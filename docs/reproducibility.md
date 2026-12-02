@@ -16,11 +16,13 @@
 
 比赛结束后，我们整理代码，并使用完全默认的初始卡重新运行 Case1 和 Case2。两题沿用同一套 Agent 闭环、数值优化器和误差计算，从默认参数出发开展自主校准。
 
-[case12-coldstart.example.json](../config/case12-coldstart.example.json) 为两题直接指定 [Case1 默认卡](../inputs/case1/pool/default.json) 和 [Case2 默认卡](../inputs/case2/pool/default.json)。该配置使用单卡输入，首次响应由本次运行计算。
+[case12-coldstart.example.json](../config/case12-coldstart.example.json) 为两题直接指定 [Case1 默认卡](../inputs/case1/pool/default.json) 和 [Case2 默认卡](../inputs/case2/pool/default.json)。该示例使用单卡输入，未配置响应复用时，首次响应由本次运行计算。批次输入也支持 `reuse_evaluation`，仅复用参数卡、实际模型、工况和数值设置一致的有效响应；这不改变默认卡起点。
 
 默认卡采用随仓库提供的 ASM-HEMT 参数默认值，并应用题目规定的几何、固定参数及模式。每图实际使用的尺寸、温度、激励和模型开关由 manifest 加载。参数声明见 [ASM Verilog-A](../nano31/models/asmhemt_101_0/asmhemt.va)，参数目录见 [model_parameters.json](../shared/gan_config/data/model_parameters.json)。
 
 热启动与默认卡运行共用相同的方法指南、结构工具和候选管理流程，用户可根据复现或开发需求选择起点。
+
+2026-12-02 的两题默认卡运行已达到 0.5% 平均误差目标，详见 [简洁运行记录](reports/2026-12-02-coldstart-run.md)。记录列出实际代码版本、响应复用条件、运行耗时、关键进展和最终同卡结果。
 
 ## 2. 两题共用的校准流程
 
@@ -76,7 +78,7 @@ Case2 批次配置采用 `enabled=true, port_policy=all_three`，检验 Lg、Ld�
 
 ## 5. 运行预算与记录
 
-两份示例均采用 DeepSeek Flash，每题 4 workers、4 小时主任务预算，其中预留 900 秒用于最终评价。主任务时钟在任务激活时开始；热启动配置先在准备阶段完成卡池评价。准备和运行分别记录：
+两份示例均采用 DeepSeek Flash，每题 4 workers、4 小时主任务预算，其中预留 900 秒用于最终评价。主任务时钟在任务激活时开始；热启动配置先在准备阶段完成卡池评价。复用响应的运行耗时不包含被复用响应的历史计算时间。准备和运行分别记录：
 
 默认卡示例以 0.5%（`mean_rms_target=0.005`）为当前验收目标，历史卡池示例保留 0.05%。Case1 同一完整候选的正式及联合平均误差均须低于目标；Case2 无辅助视图，两者相同。推荐机制组、工程窗口和逐参数差分见 Agent 方法指南及参数目录；这些建议不改变默认卡数值、评分公式、固定条件和模型硬域。完整评估通过且达到目标可提前结束，否则在原预算内继续。
 

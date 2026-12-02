@@ -19,6 +19,8 @@ Case1 与 Case2 共用 Agent 闭环、优化器和误差计算，通过任务配
 
 Case2 的三端串联电感检验由 Agent 在此前运行中提出，已纳入方法指南与结构工具。Agent 根据 RF 响应选择检验时机，通过同核心电路对照决定结构取舍，并联合校准电感与核心参数。运行配置、评分方式与实现细节见 [运行方式与方法说明](docs/reproducibility.md)。
 
+2026-12-02 的默认卡复现中，两题均通过 ngspice 完整评价：Case1 正式／联合平均误差为 **0.0932%／0.0699%**，Case2 为 **0.4759%**，均达到本轮 0.5% 目标。配置、耗时与关键进展见 [简洁运行记录](docs/reports/2026-12-02-coldstart-run.md)。
+
 ## 安装与运行环境
 
 原提交验证环境为 Linux x86_64、Python 3.12.13。在仓库根目录安装 Python 依赖：
@@ -74,13 +76,13 @@ python scripts/experiments/case12_experiment.py launch --config config/case12-fl
 
 ```bash
 python scripts/gan_agent.py prepare \
-  --root ./runs/case1-coldstart \
+  --root ../runs/case1-coldstart \
   --manifest inputs/case1/manifest.json \
   --initial-card inputs/case1/pool/default.json \
   --runtime-config config/runtime.example.json \
   --wall-seconds 14400 --numerical-seconds 14400 \
   --final-reserve-seconds 900 --workers 4
-python scripts/gan_agent.py run --root ./runs/case1-coldstart
+python scripts/gan_agent.py run --root ../runs/case1-coldstart
 ```
 
 单任务默认使用 ngspice。Case2 使用自己的 manifest 和初始卡，几何、模式与模型许可随任务加载。

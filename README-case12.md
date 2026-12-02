@@ -23,7 +23,7 @@ python scripts/experiments/case12_experiment.py launch --config config/case12-fl
 
 初赛期间，团队持续迭代 Agent 和数值工具，并从历史实验轨迹中选择起点以加快迭代。当时所选热起点的初始误差约为 10%–20%，后续由 Agent 继续完成参数校准。`case12-flash.example.json` 保留这套起点池全量评价与择优流程。
 
-赛后提供了默认卡复现配置 `case12-coldstart.example.json`，沿用同一套 Agent 校准方法，从模型默认参数加题目固定项开始自主校准。
+赛后提供了默认卡复现配置 `case12-coldstart.example.json`，沿用同一套 Agent 校准方法，从模型默认参数加题目固定项开始自主校准。已完成的两题运行见 [2026-12-02 简洁运行记录](docs/reports/2026-12-02-coldstart-run.md)。
 
 ## 输入准备与共享校准流程
 

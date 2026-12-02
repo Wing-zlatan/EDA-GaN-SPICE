@@ -77,7 +77,7 @@
 - `residual.aggregation` 仍为 `equal_view_pooled_rms`。在已定位到符号／floor 平坦段、且原始 Id–Vg 响应支持该判断时，可显式附加 `residual.asinh.id_vg={"weight": w, "floor_ratio": r}`；w 必须有限且为正，0<r<=1。它只作用于本次选中的原始 Id–Vg 曲线：每条曲线的参考峰值乘 r 给出安培软尺度 s，附加 `asinh(Id_pred/s)-asinh(Id_ref/s)`，按实际曲线／点均衡后乘 sqrt(w)。零与负电流保留。未选择 Id–Vg 时不能使用此项。默认不启用，不接受额外家族权重或绝对 floor。
 - asinh 是辅助搜索目标，不增加正式视图、不改变当前评分档案；Case1 和 Case2 是否有对数正式视图均由各自 profile 决定。当前含 log 档案的 floor 保持 1e-12 A。完整候选晋升／原生验收按当前合同的 candidate_policy，同时分列两类误差。先根据目标区域的参考电流尺度选择 r；可用 `fitting.residual_loss_components` 对保存的同卡响应计算所选视图的 base 与未加权 auxiliary，再说明期望的初始相对影响 q，以 `w=q*base_selected_view_mean_rms/signed_asinh_mean_curve_mse` 构造候选权重。q 和 r 应由当前证据决定，不能把历史值当默认。检查 phase/receipt 中的尺度、base、auxiliary 和实际联合收益；辅助目标下降而正式完整误差上升时仍保留原正式 best。
 - 对同卡、同模型、同协议与网格的有效保存响应复用；不同卡局部响应不拼成一张虚构的完整卡。探索工作卡可以暂时差于 best，晋升依据同后端、当前 profile 及 candidate_policy 的完整结果。
-- 获得完整收益后，按本轮预算及时原生核对同一完整卡，并读取未通过域及实际错误。保留 ngspice 与 native 各自证据，最终选择以任务合同的后端和条件为准。
+- 获得完整收益后，按本轮预算在任务配置的最终后端核对同一完整卡，并读取未通过域及实际错误。保留 ngspice 与 native 各自证据，最终选择以任务合同的后端和条件为准。
 - 任务有 Pulse，且同卡同协议证据支持专门处理搜索/native 差异时，可选择 `gan_fit` 顶层 `backend="native"`；该入口仅拟合 Pulse selection，随后对同一完整模型作原生全量评分。读取 `native_fit_available_seconds` 分配预算；局部 Pulse 结果不替代完整排序。入口细节与反证见 `/guides/candidates.md`。
 
 每条分叉保存理由、请求、实际参数／坐标／选图、差分和求解回执、完整候选与逐图响应。分叉的价值是检验不同解释；不以分叉数、拟合次数或最后一次局部分数替代证据。
